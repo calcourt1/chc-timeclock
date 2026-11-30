@@ -97,9 +97,9 @@
     <button type="submit">Submit</button>
   </form>
 
-  <p id="thanks">Thank you. This page does not send your information to any third party or store it on this website. If you checked the consent box, text START to (405) 709-8415 from the phone number you entered to complete opt-in. If you did not check the box, you have not opted in to SMS. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply.</p>
+  <p id="thanks">Thank you. This form does not send or store your phone number. If you checked the consent box, text START to (405) 709-8415 from the phone number you entered to complete opt-in. If you did not check the box, you have not opted in to SMS. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply.</p>
 
-  <noscript><p>JavaScript is not required to use this form. Submit the form to see the thank-you note on this page. This form does not send your information over the internet. To opt in, check the consent box and text START to (405) 709-8415 from your own phone after reading the consent language above.</p></noscript>
+  <noscript><p>JavaScript is not required to use this form. Submit the form to see the thank-you note on this page. This form does not send or store your phone number. If you check the consent box, enter your mobile number before submitting; without JavaScript this page cannot require the number. To opt in, check the consent box, enter your number, and text START to (405) 709-8415 from your own phone after reading the consent language above.</p></noscript>
 
   <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
 
@@ -109,7 +109,7 @@
       var mobile = document.getElementById('mobile');
       var consent = document.getElementById('consent');
       var thanks = document.getElementById('thanks');
-      var thanksOptIn = 'Thank you. Your agreement was recorded on this page only and was not sent to any third party. To complete opt-in, text START to (405) 709-8415 from the phone number you entered. Reply STOP to opt out, HELP for help. Msg & data rates may apply.';
+      var thanksOptIn = 'Thank you. This form does not send or store your phone number. To complete opt-in, text START to (405) 709-8415 from the phone number you entered. Reply STOP to opt out, HELP for help. Msg & data rates may apply.';
       var thanksNoOptIn = 'Thank you. You submitted the form without opting in to SMS. You will not receive CHC Time Clock texts unless you check the consent box, enter your mobile number, and text START to (405) 709-8415. Reply STOP to opt out, HELP for help. Msg & data rates may apply.';
 
       function syncPhoneRequired() {
