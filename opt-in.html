@@ -53,10 +53,15 @@
       cursor: pointer;
     }
     #thanks {
+      display: none;
       margin-top: 1rem;
       padding: 0.75rem 0.9rem;
       border: 1px solid #0b4f8a;
       background: #f3f8fc;
+    }
+    #thanks:target,
+    #thanks.is-visible {
+      display: block;
     }
   </style>
 </head>
@@ -64,45 +69,77 @@
   <h1>CHC Time Clock</h1>
   <p class="meta">Calvin Hiel, doing business as CHC Construction and Home Repair<br>Piedmont, OK<br>Employee SMS opt-in</p>
 
-  <p>This page is how employees agree to receive <strong>CHC Time Clock</strong> texts. This program is for employees only. It is not for customers, vendors, or the public, and it is not used for marketing or promotions.</p>
+  <p>This page is how employees agree to receive <strong>CHC Time Clock</strong> texts from Calvin Hiel's CHC crew time clock. This program is for employees only. It is not for customers, vendors, or the public, and it is not used for marketing or promotions.</p>
 
   <h2>What these messages are</h2>
-  <p>Messages are time clock prompts and clock-in/clock-out confirmations from the CHC Time Clock number, (405) 709-8415. Employees text IN and a job name to clock in, and OUT to clock out, and receive a short confirmation that the punch was recorded.</p>
+  <p>Messages are crew clock-in/out confirmations and job schedule notices from Calvin Hiel's CHC crew time clock at (405) 709-8415. Employees text IN and a job name to clock in, and OUT to clock out, and receive a short confirmation that the punch was recorded.</p>
 
   <h2>Frequency and rates</h2>
   <p>Message frequency varies. Employees typically receive up to about 4 messages per workday. Msg &amp; data rates may apply.</p>
 
   <h2>Opt out and help</h2>
   <p>Reply <strong>STOP</strong> to opt out. Reply <strong>HELP</strong> for help. You can also text <strong>START</strong> to the same number to opt in or rejoin.</p>
-  <p>Consent to receive these texts is not a condition of employment.</p>
+  <p>Consent to receive these texts is not a condition of employment or purchase.</p>
   <p>Please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a> before you agree.</p>
 
   <h2>Agree to receive texts</h2>
-  <p>Enter your mobile number and check the consent box below if you want to receive CHC Time Clock texts. The consent box is unchecked unless you check it yourself. This form does not send your number to a third party or store it on this website. After you agree, text <strong>START</strong> to (405) 709-8415 from that phone to complete opt-in.</p>
+  <p>The SMS consent box below is optional and is not checked by default. Check the box and enter your mobile number only if you want to receive CHC Time Clock texts. Your phone number is required only if you check the consent box. You can submit this form without checking the box and without entering a phone number. This form does not send your number to a third party or store it on this website. After you opt in, text <strong>START</strong> to (405) 709-8415 from that phone to complete opt-in.</p>
 
-  <form id="opt-in-form">
+  <form id="opt-in-form" action="#thanks" method="get">
     <label for="mobile">Mobile phone number</label>
-    <input type="tel" id="mobile" autocomplete="tel" inputmode="tel" required placeholder="(XXX) XXX-XXXX">
+    <input type="tel" id="mobile" autocomplete="tel" inputmode="tel" placeholder="(XXX) XXX-XXXX">
 
     <div class="consent">
-      <input type="checkbox" id="consent" required>
-      <label for="consent"><span>I am a current employee of Calvin Hiel, doing business as CHC Construction and Home Repair, and I agree to receive CHC Time Clock texts at the mobile number I entered. These messages are time clock prompts and clock-in/clock-out confirmations for employees only. Message frequency varies and is typically up to about 4 messages per workday. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of employment. I have read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</span></label>
+      <input type="checkbox" id="consent">
+      <label for="consent"><span>I am a current employee of CHC Construction (Calvin Hiel, doing business as CHC Construction and Home Repair), and I agree to receive SMS messages from Calvin Hiel's CHC crew time clock at the mobile number I enter. These messages are crew clock-in/out confirmations and job schedule notices. Message frequency varies and is typically up to about 4 messages per workday. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of employment or purchase. I have read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</span></label>
     </div>
 
-    <button type="submit">Agree and continue</button>
+    <button type="submit">Submit</button>
   </form>
 
-  <p id="thanks" hidden>Thank you. Your agreement was recorded on this page only and was not sent to any third party. To complete opt-in, text START to (405) 709-8415 from the phone number you entered. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply.</p>
+  <p id="thanks">Thank you. This page does not send your information to any third party or store it on this website. If you checked the consent box, text START to (405) 709-8415 from the phone number you entered to complete opt-in. If you did not check the box, you have not opted in to SMS. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply.</p>
 
-  <noscript><p>This form does not submit your information over the internet. To opt in, text START to (405) 709-8415 from your own phone after reading the consent language above.</p></noscript>
+  <noscript><p>JavaScript is not required to use this form. Submit the form to see the thank-you note on this page. This form does not send your information over the internet. To opt in, check the consent box and text START to (405) 709-8415 from your own phone after reading the consent language above.</p></noscript>
 
   <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
 
   <script>
-    document.getElementById('opt-in-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      document.getElementById('thanks').hidden = false;
-    });
+    (function () {
+      var form = document.getElementById('opt-in-form');
+      var mobile = document.getElementById('mobile');
+      var consent = document.getElementById('consent');
+      var thanks = document.getElementById('thanks');
+      var thanksOptIn = 'Thank you. Your agreement was recorded on this page only and was not sent to any third party. To complete opt-in, text START to (405) 709-8415 from the phone number you entered. Reply STOP to opt out, HELP for help. Msg & data rates may apply.';
+      var thanksNoOptIn = 'Thank you. You submitted the form without opting in to SMS. You will not receive CHC Time Clock texts unless you check the consent box, enter your mobile number, and text START to (405) 709-8415. Reply STOP to opt out, HELP for help. Msg & data rates may apply.';
+
+      function syncPhoneRequired() {
+        if (consent.checked) {
+          mobile.setAttribute('required', 'required');
+        } else {
+          mobile.removeAttribute('required');
+        }
+      }
+
+      consent.addEventListener('change', syncPhoneRequired);
+      syncPhoneRequired();
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        syncPhoneRequired();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        thanks.textContent = consent.checked ? thanksOptIn : thanksNoOptIn;
+        thanks.classList.add('is-visible');
+        if (thanks.id) {
+          if (history.replaceState) {
+            history.replaceState(null, '', '#' + thanks.id);
+          }
+        }
+        thanks.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
   </script>
 </body>
 </html>
